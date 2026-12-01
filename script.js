@@ -4,10 +4,10 @@ const botao = document.getElementById("botao-darkmode");
 function aplicarTema(escuro) {
     if (escuro) {
         document.body.classList.add("dark-mode");
-        botao.textContent = "☀️";
+        botao.textContent = "🌙";
     } else {
         document.body.classList.remove("dark-mode");
-        botao.textContent = "🌙";
+        botao.textContent = "☀️";
     }
 }
 
