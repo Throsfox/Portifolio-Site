@@ -1,27 +1,74 @@
+:root {
+    /* Textos */
+    --cor-texto: #1c1c1c;
+    --cor-2texto: #5c665c;
+    --cor-texto-menu: #ffffff;
+
+    /* Fundos */
+    --cor-fundo: #ffffff;
+    --cor-2fundo: #121212;
+    --cor-3fundo: #d3fcd3;
+
+    /* Bordas */
+    --cor-borda: #dbe3db;
+    --cor-2borda: #1d6a37;
+    --cor-borda-menu: #121212;
+    --cor-borda-titulo: #9aff9a;
+
+    /* Destaques */
+    --cor-destaque: #9aff9a;
+    --cor-2destaque: #e3f5e3;
+    --cor-3destaque: #1d6a37;
+    --cor-detalhe: #881f88;
+}
+.dark-mode {
+    --cor-texto: #ece6f2;
+    --cor-2texto: #b3a5c0;
+
+    --cor-fundo: #0b0710;
+    --cor-3fundo: #241030;
+
+    --cor-borda: #5a2263;
+    --cor-2borda: #9aff9a;
+    --cor-borda-menu: #881f88;
+    --cor-borda-titulo: #881f88;
+
+    --cor-2destaque: #3d1042;
+    --cor-3destaque: #9aff9a;
+    --cor-detalhe: #9aff9a;
+    color-scheme: dark;
+}
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
-body{
-    margin: 0;
+html {
+    scroll-behavior: smooth;
+}
+body {
     min-height: 100vh;
-    font-family: Arial, Helvetica, sans-serif;
     display: flex;
     flex-direction: column;
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--cor-fundo);
+    color: var(--cor-texto);
+    line-height: 1.6;
+    transition: background 0.3s, color 0.3s;
 }
-main{
+main {
     flex: 1;
-    background: linear-gradient(90deg,rgb(154, 255, 154),rgb(136, 31, 136));
     width: 100%;
     display: flex;
-    align-items: center;
     flex-direction: column;
+    align-items: center;
+    background: var(--cor-fundo);
 }
 
-/*Navegação*/
+/* Navegação */
 nav {
-    background-color: rgb(0, 0, 0);
+    background-color: var(--cor-2fundo);
+    border-bottom: 2px solid var(--cor-borda-menu);
     width: 100%;
     height: 70px;
     position: relative;
@@ -42,34 +89,56 @@ nav h2 {
     left: 90px;
     top: 50%;
     transform: translateY(-50%);
-    color: aliceblue;
+    color: var(--cor-texto-menu);
 }
 nav a {
     text-decoration: none;
     margin-right: 10px;
-    color: aliceblue;
+    color: var(--cor-texto-menu);
+}
+#botao-darkmode {
+    background: transparent;
+    border: 1px solid #555555;
+    border-radius: 4px;
+    color: var(--cor-texto-menu);
+    font-size: 1rem;
+    padding: 4px 10px;
+    cursor: pointer;
+}
+#botao-darkmode:hover {
+    border-color: var(--cor-destaque);
 }
 
-/*Rodapé*/
-footer{
-    background-color: rgb(0, 0, 0);
+/* Rodapé */
+footer {
     width: 100%;
-    height: 70px;
-    position: relative;
+    padding: 18px 24px;
+    background: var(--cor-2fundo);
+    border-top: 2px solid var(--cor-borda-menu);
+    text-align: center;
+}
+#Redes-sociais {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: center;
-    padding: 10px;
+    gap: 8px 18px;
+}
+footer h4 {
+    color: #9a9a9a;
+    font-weight: 400;
+    font-size: 0.9rem;
 }
 footer a {
     text-decoration: none;
-    margin-right: 10px;
-    color: aliceblue;
+    color: var(--cor-texto-menu);
+    font-size: 0.9rem;
+}
+footer a:hover {
+    color: var(--cor-destaque);
 }
 
-
-/*Index.html*/
-
+/* Estrutura */
 .CentroPage {
     display: flex;
     flex-direction: row;
@@ -78,48 +147,85 @@ footer a {
     min-height: 650px;
     max-width: 1400px;
     width: 100%;
-    gap: 100px;
+    gap: 60px;
+    padding: 48px 24px;
 }
+.titulo-pagina {
+    width: 100%;
+    text-align: center;
+}
+.titulo-pagina h1 {
+    font-size: 1.8rem;
+    font-weight: 600;
+}
+
+/* Sobre mim */
 #imagemMinha {
-    display: flex;
     height: 500px;
     width: 300px;
-}
-#imagemMinha img{
+    flex-shrink: 0;
     border-radius: 4px;
+}
+#imagemMinha img {
     width: 100%;
     height: 100%;
     object-fit: cover;
+    border-radius: 4px;
+    border: 2px solid var(--cor-2borda);
 }
-#textoMeu{
+#textoMeu {
+    max-width: 400px;
+    width: 100%;
     display: flex;
-    align-items: center;
-    justify-content: center;
-    height: 600px;
-    width: 400px;
+    flex-direction: column;
+    gap: 14px;
+}
+#textoMeu h1 {
+    font-size: 2rem;
+    font-weight: 600;
+    line-height: 1.2;
+}
+#textoMeu p {
+    color: var(--cor-texto);
 }
 #habilidades {
     display: flex;
-    justify-content: flex-start;
     flex-direction: column;
     align-items: center;
-    height: 550px;
     max-width: 400px;
     width: 100%;
+    height: 550px;
     overflow-y: auto;
-    gap: 20px;
+    gap: 10px;
+    padding-right: 6px;
+    scrollbar-color: var(--cor-destaque) transparent;
+}
+#habilidades h2 {
+    font-size: 1.2rem;
+    font-weight: 600;
+    align-self: flex-start;
+    margin-left: 10%;
 }
 .cardHabili {
     flex-shrink: 0;
-    height: 75px;
-    width: 80%;
+    min-height: 70px;
+    width: 90%;
     display: flex;
-    flex-direction: row;
     align-items: center;
-    justify-content: flex-start;
+    gap: 14px;
+    padding: 0 14px;
     border-radius: 4px;
-    border: 1px solid black;
+    border: 1px solid var(--cor-borda);
+    background: var(--cor-3fundo);
     cursor: pointer;
+    transition: background 0.2s;
+}
+.cardHabili:hover {
+    background: var(--cor-2destaque);
+}
+.cardHabili.aberto {
+    background: var(--cor-2destaque);
+    border-color: var(--cor-2borda);
 }
 .cardHabili img {
     width: 36px;
@@ -130,62 +236,219 @@ footer a {
     display: flex;
     flex-direction: column;
     flex-grow: 1;
-    gap: 3px;
+    gap: 2px;
 }
-
 .infoHabili h3 {
-    font-size: 16px;
-    font-weight: 700;
-    letter-spacing: 0.5px;
+    font-size: 15px;
+    font-weight: 600;
 }
-
 .infoHabili p {
     font-size: 12px;
+    color: var(--cor-2texto);
+}
+.nivelHabili {
+    font-size: 11px;
+    padding: 3px 8px;
+    border-radius: 3px;
+    border: 1px solid var(--cor-borda);
+    background: var(--cor-fundo);
+    color: var(--cor-2texto);
+}
+.nivel-avancado {
+    background: var(--cor-destaque);
+    border-color: var(--cor-destaque);
+    color: var(--cor-2fundo);
+}
+.nivel-intermediario {
+    background: var(--cor-2destaque);
+    border-color: var(--cor-2destaque);
+    color: var(--cor-3destaque);
 }
 
-/*certi.html*/
-#Projetos {
+/* Certificações e Projetos */
+#Projetos,
+#Realizacoes {
     flex-direction: column;
+    justify-content: flex-start;
+    gap: 28px;
 }
-
 .Cards {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  max-width: 975px;
-  margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 16px;
+    max-width: 1000px;
+    margin: 0 auto;
+    width: 100%;
 }
-
-/*Cards de Certificado*/
-#certi {
-    
+.subtitulo {
+    width: 100%;
+    max-width: 1000px;
+    font-size: 1.2rem;
+    font-weight: 600;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--cor-borda-titulo);
 }
-
 .cardCerti {
-    background-color: black;
-    border: 2px solid red;
-    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
     width: 600px;
-    height: 60px;
-    margin: 20px;
+    max-width: 100%;
+    min-height: 68px;
+    padding: 10px 16px;
+    background: var(--cor-3fundo);
+    border: 1px solid var(--cor-borda);
+    border-radius: 4px;
 }
-
-/*Cards de projetos*/
+.cardCerti img {
+    width: 44px;
+    height: 44px;
+    object-fit: cover;
+    border-radius: 4px;
+    background: var(--cor-2destaque);
+}
+.cardCerti p {
+    flex: 1;
+    font-size: 1rem;
+}
+.cardCerti small {
+    color: var(--cor-2texto);
+}
 .cardProj {
-  background-color: black;
-  border: 2px solid red;
-  border-radius: 8px;
-  width: 200px;
-  height: 300px;
-  text-align: center;
-
+    width: 200px;
+    min-height: 300px;
+    padding: 10px;
+    text-align: left;
+    background: var(--cor-3fundo);
+    border: 1px solid var(--cor-borda);
+    border-radius: 4px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
 }
 .cardProj img {
-  width: 100%;
-  height: auto;
-  border-radius: 5px;
-  margin-bottom: 10px;
+    width: 100%;
+    height: 140px;
+    object-fit: cover;
+    border-radius: 4px;
+    background: var(--cor-2destaque);
+}
+.cardProj h3 {
+    font-size: 1rem;
+    font-weight: 600;
 }
 .cardProj p {
-    color: aliceblue;
+    font-size: 1rem;
+    color: var(--cor-texto);
+
+    flex: 1;
+}
+.tags {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+.tags span {
+    font-size: 0.72rem;
+    padding: 2px 7px;
+    border-radius: 3px;
+    background: var(--cor-2destaque);
+    color: var(--cor-3destaque);
+}
+.cardProj a {
+    color: var(--cor-texto);
+    text-decoration: underline;
+    text-decoration-color: var(--cor-destaque);
+    text-underline-offset: 3px;
+    font-size: 0.85rem;
+}
+.cardProj a:hover {
+    color: var(--cor-detalhe);
+}
+.cardCerti:hover,
+.cardProj:hover,
+.cardReal:hover {
+    border-color: var(--cor-2borda);
+}
+
+/*Ver imagem maior*/
+#visualizador {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.8);
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    cursor: zoom-out;
+}
+#visualizador.aberto {
+    display: flex;
+}
+#imagemGrande {
+    max-width: 90%;
+    max-height: 90%;
+    border-radius: 4px;
+}
+.cardProj img,
+.cardCerti img {
+    cursor: zoom-in;
+}
+
+/* Realizações */
+.cardReal {
+    width: 300px;
+    padding: 18px;
+    background: var(--cor-3fundo);
+    border: 1px solid var(--cor-borda);
+    border-radius: 4px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+.cardReal span {
+    color: var(--cor-3destaque);
+    font-size: 0.8rem;
+}
+.cardReal h3 {
+    font-size: 1.05rem;
+    font-weight: 600;
+}
+.cardReal p {
+    font-size: 0.9rem;
+    color: var(--cor-2texto);
+}
+
+/* Responsivo */
+@media (max-width: 1000px) {
+    .CentroPage {
+        flex-direction: column;
+        gap: 36px;
+    }
+    #textoMeu {
+        max-width: 520px;
+    }
+    #habilidades {
+        height: auto;
+        overflow: visible;
+        max-width: 520px;
+    }
+    #habilidades h2 {
+        margin-left: 5%;
+    }
+}
+@media (max-width: 600px) {
+    nav {
+        flex-direction: column;
+        padding: 12px;
+    }
+    #imagemMinha {
+        width: 240px;
+        height: 400px;
+    }
+    .cardCerti {
+        flex-direction: column;
+        text-align: center;
+    }
 }
