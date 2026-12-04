@@ -25,6 +25,7 @@ botao.addEventListener("click", () => {
     }
 });
 
+/*Guardar o tema da página */
 let temaSalvo = null;
 try {
     temaSalvo = localStorage.getItem("tema");
@@ -42,19 +43,47 @@ if (temaSalvo === "escuro") {
 const visualizador = document.getElementById("visualizador");
 const imagemGrande = document.getElementById("imagemGrande");
 
-document.querySelectorAll(".cardProj img, .cardCerti img").forEach(img => {
-    img.addEventListener("click", () => {
-        imagemGrande.src = img.src;
-        visualizador.classList.add("aberto");
+if (visualizador) {
+    document.querySelectorAll(".cardProj img, .cardCerti img").forEach(img => {
+        img.addEventListener("click", () => {
+            imagemGrande.src = img.src;
+            visualizador.classList.add("aberto");
+        });
     });
+
+    visualizador.addEventListener("click", () => {
+        visualizador.classList.remove("aberto");
+    });
+
+    document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+            visualizador.classList.remove("aberto");
+        }
+    });
+}
+
+/* Menu lateral */
+const botaoMenu = document.getElementById("botao-menu");
+const menuLateral = document.getElementById("navButtons");
+
+function alternarMenu(abrir) {
+    menuLateral.classList.toggle("aberto", abrir);
+    botaoMenu.setAttribute("aria-expanded", abrir);
+    botaoMenu.textContent = abrir ? "✕" : "☰";
+}
+
+botaoMenu.addEventListener("click", () => {
+    alternarMenu(!menuLateral.classList.contains("aberto"));
 });
 
-visualizador.addEventListener("click", () => {
-    visualizador.classList.remove("aberto");
+document.addEventListener("click", (e) => {
+    if (!menuLateral.contains(e.target) && !botaoMenu.contains(e.target)) {
+        alternarMenu(false);
+    }
 });
 
 document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") {
-        visualizador.classList.remove("aberto");
+        alternarMenu(false);
     }
 });
