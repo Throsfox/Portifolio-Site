@@ -442,7 +442,8 @@ footer a:hover {
 .ImgReali {
     flex-shrink: 0;
     width: 140px;
-    height: 120px;
+    height: 160px;
+    margin-top: 10px;
 }
 
 .ImgReali img {
