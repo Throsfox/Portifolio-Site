@@ -44,7 +44,7 @@ const visualizador = document.getElementById("visualizador");
 const imagemGrande = document.getElementById("imagemGrande");
 
 if (visualizador) {
-    document.querySelectorAll(".cardProj img, .cardCerti img").forEach(img => {
+    document.querySelectorAll(".cardProj img, .cardCerti img, .ImgReali img").forEach(img => {
         img.addEventListener("click", () => {
             imagemGrande.src = img.src;
             visualizador.classList.add("aberto");
