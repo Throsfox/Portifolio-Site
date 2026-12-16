@@ -10,7 +10,7 @@
     --cor-3fundo: #d3fcd3;
 
     /* Bordas */
-    --cor-borda: #dbe3db;
+    --cor-borda: #8fc48f;
     --cor-2borda: #1d6a37;
     --cor-borda-menu: #121212;
 
@@ -328,7 +328,7 @@ footer a:hover {
 }
 
 .cardProj {
-    width: 200px;
+    width: 230px;
     min-height: 300px;
     padding: 10px;
     text-align: left;
@@ -349,7 +349,7 @@ footer a:hover {
 }
 
 .cardProj p {
-    font-size: 1rem;
+    font-size: 0.9rem;
     color: var(--cor-texto);
     flex: 1;
 }
